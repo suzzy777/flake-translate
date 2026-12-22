@@ -120,3 +120,59 @@ Online Bayesian Inference Debugging, AccessRefinery, SwarmBox, Failing with Purp
 4. When a reproduction fails, is the cause the paper, the agent, or the pipeline?
 
 Note: decision 6 changes how RQ1 is worded ("paper alone" vs. "paper + input data").
+
+## 5. Related work: how we compare
+PDFs: `related_work/` (zip: `related_work.zip`).
+
+| | Artisan (ASE'26) | Read the Paper, Write the Code (social science, 2026 preprint) | Revibing (HCI, UIST'26) | **Ours** |
+|---|---|---|---|---|
+| Question | Can an agent run the artifact to reproduce a table? | Can an agent redo the analysis from the methods text and the data? | Can agents rebuild a UI system from its paper? | **Can an agent rebuild an SE tool from its paper and reproduce the table?** |
+| Agent sees | The artifact, plus the table with its numbers hidden | A structured methods description and the original data (no code, no results, not even the paper) | The paper | **The paper only** (frozen before it sees any data) |
+| What is built | A script that runs the authors' code | A Python script per table (originals: Stata/R regressions, ~5.6k LOC) | A whole interactive app | **A whole tool** (analysis, testing, fuzzing, ...) |
+| Inputs | The artifact's own | Data handed over, ready to use | n/a | Real benchmarks; **the input format is part of the challenge** |
+| Judged by | Output judge (cell match) and method judge (copied vs. real) | Cell-level numbers vs. the paper | Revibeability score and author interviews | Numbers vs. the paper **and vs. the authors' tool on the same inputs** |
+| Cause of failures | Paper-artifact mismatches (20 found) | LLM error attribution: mostly under-specified papers, then the agent | Author interviews | Paper vs. agent vs. pipeline (RQ4); input-by-input diagnosis |
+| Selection | 2024 ICSE/FSE/ASE/ISSTA, Available + Reusable, Docker, no API/GPU | 48 papers verified reproducible (I4Replication) | Recent UIST papers | Artisan's rules on 2026 papers (Docker recorded only) |
+| Scale | 23 papers, 60 tables | 48 papers, 222 tables | A handful of papers, several agents | 1 done (CrossGuard); 3–5 planned |
+
+**Same as others:** rebuilding from text and comparing numbers (as in Read the Paper); rebuilding
+whole systems, not scripts (as in Revibing); paper selection (as in Artisan).
+
+**Only ours:**
+1. The domain: SE research tools.
+2. The rebuild and the authors' tool are run side by side on the same inputs. This separates
+   "the paper left something out" from "the paper's own numbers don't match its tool", gives a
+   fair comparison when the data is scaled down, and shows which inputs disagree, pointing at
+   the missing detail.
+3. The input format is treated as part of what a paper must specify.
+
+**Honest risk:** if the result is only "agents get partway, and papers are under-specified", the
+social-science paper already showed that. The new parts have to be (a) which details SE tool papers
+leave out, and (b) finding those spots automatically from input-level disagreements.
+
+### Research questions compared
+Artisan lists formal RQs. The other two papers do not; their questions below are taken from their
+abstracts and introductions.
+
+| | Artisan | Read the Paper (social science) | Revibing (HCI) | Ours |
+|---|---|---|---|---|
+| Can it be done? | RQ1: How effective is it at reproducing tables (by running the artifact)? | Can agents reproduce results from only the methods text and the data? | How close can agents get to rebuilding a system from the paper alone ("reimplementation floor")? | **RQ1:** To what extent can an agent rebuild a tool from its paper alone and reproduce the table? |
+| What is missing from papers? | none | Partly: they find under-specification, but give no detailed list | Partly: from author interviews | **RQ2:** What information needed to reproduce the results is missing from papers? (most distinct) |
+| Paper vs. artifact | RQ5: What paper-artifact inconsistencies does it find? | none | none | RQ3: Does the artifact match the paper? (maybe dropped; Artisan's topic) |
+| Why do failures happen? | none | Yes: paper under-specification vs. agent errors | Partly: limits of revibing | **RQ4:** Is the cause the paper, the agent, or the pipeline? |
+| Cost / efficiency | RQ2: cost and time | Yes: tokens, runtime, cost | none | Measured but not an RQ (~$18.52 and ~4 h for CrossGuard) |
+| Design of the agent | RQ3: ablation; RQ4: copied-results scripts | Compares 4 scaffolds and 4 models | Compares Claude Code, Cursor and Gemini | None (one fixed agent) |
+| Usefulness | none | none | Are rebuilds good enough to use as baselines? (author interviews) | None yet (see decision 12: use case) |
+
+**Overlap:** our RQ1 matches the first question of both other papers; our RQ4 matches the social-science
+paper's failure analysis. **Most distinct:** our RQ2 (a structured list of what SE tool papers leave out).
+**Gaps others cover and we don't:** cost as an RQ, comparing agents or models, and whether the rebuild is
+useful (e.g. as a baseline).
+
+### Not decided yet (from this discussion)
+11. **Drop RQ3** (paper vs. artifact)? That is Artisan's focus. For us, running the authors' tool is
+    only a control.
+12. **Main use case to pitch:** (1) authors checking their paper before submission (recommended),
+    (2) rebuilding when the artifact is gone or broken, or (3) getting a baseline to compare against.
+13. Should we cite "Read the Paper" as the closest work and position ours as its SE-tools version
+    with a two-way comparison?
