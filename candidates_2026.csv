@@ -1,0 +1,43 @@
+Venue,Track,Paper title,Artifact,Docker,Hour lines,LLM word hits,Files scanned,Notes
+ASE,Research Papers,Accurate and Low-Cost Residual Risk Assessment via Sampled Profiling and Structure-Aware Coverage Amplification,https://doi.org/10.5281/zenodo.21848687,yes,9,0,98492,
+ASE,Research Papers,Clarity: From Formal System Designs to Verified RL Controllers,https://doi.org/10.5281/zenodo.21126107,yes,0,0,1114,trains RL controllers: check runtime/GPU
+ASE,Research Papers,Conflict Extraction in Probabilistic Datalog Analyses,https://doi.org/10.5281/zenodo.21776435,yes,3,0,774,
+ASE,Research Papers,Decompiling the Web: Automated Semantic Recovery of Post-compilation Abstraction Leaks,https://doi.org/10.5281/zenodo.21829401,yes,0,0,200,
+ASE,Research Papers,DynCA: An Effective Algorithm for 3-Wise Combinatorial Interaction Testing in Highly Configurable Systems,https://doi.org/10.5281/zenodo.21359991,yes,0,0,253,
+ASE,Research Papers,Generating Loop Invariants for Deductive Verification using Iterator Profiles,https://doi.org/10.5281/zenodo.21845536,yes,2,0,1101,
+ASE,Research Papers,Inferring the Shape of Data Frames in R Programs using Abstract Interpretation,https://doi.org/10.5281/zenodo.23010495,yes,9,0,3,only 3 file(s) scanned: check by hand
+ASE,Research Papers,Maximal Format-Free Data Repair,https://doi.org/10.5281/zenodo.21769131,yes,0,0,3493,
+ASE,Research Papers,MiniPoly: Automatic Extraction of Efficient JavaScript Polyfill from Language Specification,https://doi.org/10.5281/zenodo.21722035,yes,0,0,57177,
+ASE,Research Papers,Orbis: Guiding Symbolic Execution Techniques to Maximize Option-Related Branch Coverage,https://doi.org/10.5281/zenodo.21767392,yes,14,0,161321,14 'hour' lines: read for runtime
+ASE,Research Papers,Quantum Squeeziness: An Information Theoretical Metric for Quantum Software Testability,https://doi.org/10.5281/zenodo.21177819,yes,1,1,32,"a metric, not a tool"
+ASE,Research Papers,Source-Free Detection and Impact Analysis of Compiler Optimization Problems in Mobile Applications,https://doi.org/10.5281/zenodo.21175865,yes,0,0,5,only 5 file(s) scanned: check by hand
+ASE,Research Papers,SpecTrum: Specification-Guided Differential Fuzzing for Ethereum Consensus Clients,https://doi.org/10.5281/zenodo.21389903,yes,20,0,3825,20 'hour' lines: read for runtime
+ASE,Research Papers,Tensor-Based Batch Fuzzing with Adaptive Perturbation Scaling for Deep Neural Networks,https://doi.org/10.6084/m9.figshare.33002297.v2,yes,2,0,1,fuzzes DL libraries: GPU likely; only 1 file(s) scanned: check by hand
+FSE,Research Papers,AccessDroid: Detecting Screen Reader Accessibility Issues in Android Applications via Semantics Trees,https://doi.org/10.5281/zenodo.18525656,yes,0,0,5623,
+FSE,Research Papers,AccessRefinery: Fast Mining Concise Access Control Intents on Public Cloud,https://doi.org/10.5281/zenodo.19534299,no,19,0,1259,19 'hour' lines: read for runtime
+FSE,Research Papers,Automated Repair of Requirements for Cyber-Physical Systems in Simulink Requirements Tables,https://doi.org/10.5281/zenodo.19488528,yes,3,0,1877,
+FSE,Research Papers,Failing with Purpose: Dangling Coverage-Guided Negative Test Generation from a Mechanized P4 Type System,https://doi.org/10.5281/zenodo.19508213,yes,13,0,39501,13 'hour' lines: read for runtime
+FSE,Research Papers,Reducing Coverage-Equivalent Inputs in Grammar-Based Fuzzing by Avoiding Recurrent Rule Sequences,https://doi.org/10.5281/zenodo.19471125,yes,10,0,2581,10 'hour' lines: read for runtime
+FSE,Research Papers,SwarmBox: A Plug-and-Play Drone Swarm Framework for Streamlined Development and Comprehensive Analysis,https://doi.org/10.5281/zenodo.19344308,yes,2,0,1258,a framework: check for a numeric table
+ICSE,Testing and Analysis 13,Automated Network-Level Fault Injection Testing of Microservice Architectures,https://github.com/reynard-testing/reynard,yes,1,0,256,
+ICSE,Testing and Analysis 5,Bounded Exhaustive Random Program Generation for Testing Solidity Compilers,https://github.com/haoyang9804/Erwin,no,2,0,242,
+ICSE,Testing and Analysis 6,Dependency-aware Residual Risk Analysis,https://github.com/niMgnoeSeeL/struct-disc-prob,yes,6,0,554,
+ICSE,Evolution 2,Diffploit: Facilitating Cross-Version Exploit Migration for Open Source Library Vulnerabilities,https://doi.org/10.5281/zenodo.17666865,no,0,0,9,
+ICSE,Software Engineering for AI 2,FM4MC: Improving Feature Models for Microservice Chains—Towards More Efficient Configuration and Validation,https://doi.org/10.5281/zenodo.15714242,yes,7,0,1213,
+ICSE,Testing and Analysis 9,Hallucinating Certificates: Differential Testing of TLS Certificate Validation Using Generative Language Models,https://doi.org/10.5281/zenodo.15971208,no,0,0,1161889,
+ICSE,Testing and Analysis 12,Online and Interactive Bayesian Inference Debugging,https://github.com/ipa-lab/InferlogHolmes-Appendix,yes,1,0,577,
+ICSE,Testing and Analysis 6,Precise Static Identification of Ethereum Storage Variables,https://doi.org/10.5281/zenodo.17709265,yes,3,0,1,only 1 file(s) scanned: check by hand
+ICSE,AI for Software Engineering 1,PromiseTune: Unveiling Causally Promising and Explainable Configuration Tuning,https://github.com/ideas-labo/PromiseTune,no,1,0,8992,
+ICSE,Testing and Analysis 14,StorFuzz: Using Data Diversity to Overcome Fuzzing Plateaus,https://github.com/rub-softsec/StorFuzz,yes,32,0,185,32 'hour' lines: read for runtime
+ICSE,Software Engineering for AI 1,TypeCare: Boosting Python Type Inference Models via Context-Aware Re-Ranking and Augmentation,https://github.com/kupl/TypeCare,yes,0,0,29,re-ranks ML type-inference models: check if it needs a model
+ICSE,Testing and Analysis 11,Validating Mixed-Integer Programming Solvers,https://doi.org/10.5281/zenodo.18136798,yes,7,0,1,only 1 file(s) scanned: check by hand
+ICSE,Human and Social Aspects 2,WhyFlow: Interrogative Debugger for Sensemaking Taint Analysis,https://github.com/UCLA-SEAL/WhyFlow,yes,1,0,4573,evaluated with users? check table
+ISSTA,"Papers (PACMSE Vol. 3, No. ISSTA)",Applying System Call Filtering to Real-World Binaries (Experience Paper),https://doi.org/10.5281/zenodo.21045094,yes,6,0,3,experience paper; only 3 file(s) scanned: check by hand
+ISSTA,"Papers (PACMSE Vol. 3, No. ISSTA)",Automated Dependency Optimization for Artifact-Based Build Systems,https://doi.org/10.5281/zenodo.20670274,yes,4,0,47,
+ISSTA,"Papers (PACMSE Vol. 3, No. ISSTA)",Efficient Predictive Monitoring of Message Passing Interface Programs,https://doi.org/10.5281/zenodo.21281504,yes,3,0,9,
+ISSTA,"Papers (PACMSE Vol. 3, No. ISSTA)",Gleaner: A Semantically-Rich and Efficient Online Sampler for Microservice Diagnostics,https://doi.org/10.5281/zenodo.21063794,yes,0,0,70,
+ISSTA,"Papers (PACMSE Vol. 3, No. ISSTA)",Guarding the Lifeline: A First Look and Automated Defect Diagnosis for ROS Central Index,https://doi.org/10.5281/zenodo.21280924,yes,0,0,1,"part study, part tool; only 1 file(s) scanned: check by hand"
+ISSTA,"Papers (PACMSE Vol. 3, No. ISSTA)",Inferring 1-Minimal Trigger Configurations for Assessing Linux Kernel CVE Triggerability,https://doi.org/10.5281/zenodo.20988950,no,1,0,7,
+ISSTA,"Papers (PACMSE Vol. 3, No. ISSTA)",LogNexus: Effective Log Compression via Unified Redundancy Encoding,https://doi.org/10.5281/zenodo.21281836,yes,0,0,45,
+ISSTA,"Papers (PACMSE Vol. 3, No. ISSTA)",PropCov: Effective Coverage Reporting for Property-Based Testing,https://doi.org/10.5281/zenodo.21330969,no,0,0,4,only 4 file(s) scanned: check by hand
+ISSTA,"Papers (PACMSE Vol. 3, No. ISSTA)",SemantiX: A Compatibility Checker between Applications and Compositions of Distributed Systems,https://doi.org/10.5281/zenodo.21509647,no,6,0,56,
