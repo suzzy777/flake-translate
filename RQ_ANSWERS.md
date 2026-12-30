@@ -19,17 +19,17 @@ same inputs. "Paper" = the number printed in the paper.
 
 | # | Paper (table) | What is measured | Ours | Theirs | Paper | Ours vs. theirs |
 |---|---|---|---|---|---|---|
-| 1 | Reynard (Table 3) | number of tests per benchmark | same as theirs in 10/10 rows (1 bad run of 20: 535 vs. 635) | same as paper | — | **Match** |
+| 1 | Reynard (Table 3) | number of tests per benchmark | same as theirs in 10/10 rows (1 bad run of 20: 535 vs. 635) | same as paper | same numbers as theirs | **Match** |
 | 2 | Data Repair (Table 2) | records repaired, of 900 (higher = better) | 856 | 850 | 751 | **Match** |
-| 3 | mpatch | automation rate (higher = better); F1 | 51%; 0.95 | 48%; 0.95 | — | **Match** |
+| 3 | mpatch | automation rate (higher = better); F1 | 51%; 0.95 | 48%; 0.95 | not comparable: we used the authors' 85-patch check set; the ordering of tools is the same | **Match** |
 | 4 | LogNexus (first test, by hand, small samples) | compression ratio (higher = better) | 24.5 | 22.9 | 88 (full datasets, not comparable) | **Match** (ours better on 14/16 files) |
 | 5 | AccessRefinery (Table 2) | rounds; time per round at 15 statements (lower = faster) | 1024; 7.2 µs | 1024; 242 µs | 1024; 275 µs | **Partial:** rounds exact, timing 10–40× off |
-| 6 | CrossGuard, pilot (Table 3) | cells matching the paper: blocked? / FP% / gas | 221/222; 91/296; 0/37 | 598/600 cells in total | — | **Partial:** blocking matches, FP% and gas don't |
+| 6 | CrossGuard, pilot (Table 3) | cells matching the paper: blocked? / FP% / gas | 221/222; 91/296; 0/37 | 598/600 cells match | (the reference for the cell counts) | **Partial:** blocking matches, FP% and gas don't |
 | 7 | PromiseTune (Table 3) | tuning quality, 44 comparable cells (lower = better) | 33/44 cells within ±0.02 of theirs | overall 0.059 | overall 0.069 | **Partial** |
-| 8 | P4 (Table 2) | conditions hit in 12 h (higher = better) | 57–60% of theirs | same as paper (±1%) | — | **Partial** |
-| 9 | Datalog (Table 4) | facts covered, by domain (higher = better) | −34%, −23%, −4%, +50% vs. theirs | unclear: 10 of 62 runs killed (RAM) | — | **Partial** |
+| 8 | P4 (Table 2) | conditions hit in 12 h, e.g. setting C2 (higher = better) | 338 (57–60% of theirs over all settings) | 560 | 560 | **Partial** |
+| 9 | Datalog (Table 4) | facts covered, average of domain SC (higher = better) | 2,823 (by domain vs. theirs: −34%, −23%, −4%, +50%, on runs where both finished) | 2,566 (killed runs count as 0; 10 of 62 killed, RAM) | 4,012 | **Partial** |
 | 10 | DynCA (Table 2) | test-suite size, e.g. dreamcast (lower = better) | 954 (~1.8× paper overall) | 702, run killed (needs ~256 GB RAM) | 503 | **No** |
-| 11 | DepReduce | build cost | no result (Bazel version) | no result (RAM) | — | **No result** |
+| 11 | DepReduce | build cost | no result (Bazel version) | no result (RAM) | not compared (no final result from either tool) | **No result** |
 
 ## RQ1: Does the paper contain enough detail to rebuild the tool and reproduce its results?
 
