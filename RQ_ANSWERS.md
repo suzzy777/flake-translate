@@ -16,22 +16,18 @@ authors' tool on the same inputs. Loop Invariants (#6) is still running.
 
 | # | Paper | Table | Rebuilt tool vs. authors' tool, same inputs | Authors' tool vs. paper |
 |---|---|---|---|---|
-| 1 | Reynard† | Table 3 (tests) | **Same** in 10/10 rows (1 bad run of 20) | same |
+| 1 | Reynard | Table 3 (tests) | **Same** in 10/10 rows (1 bad run of 20) | same |
 | 2 | Data Repair (βMax) | Table 2 (records repaired) | **Close:** 856 vs. 850 of 900; ±3 in 15/18 rows | released code beats paper (850 vs. 751) |
 | 3 | mpatch | automation / F1 | **Close:** automation 51% vs. 48%, F1 0.95 both | — |
 | 4 | AccessRefinery | Table 2 (rounds, timing) | Rounds **exact**; timing per round **10–40× off** | same (0.8–1.5×) |
 | 5 | CrossGuard (pilot, not in the 42) | Table 3 (block?, FP%, gas) | Block? **221/222**; FP% **91/296**; gas **0/37** (counted vs. paper; theirs ≈ paper) | same (598/600 cells) |
 | 6 | PromiseTune | Table 3 (tuning quality) | **Partly:** 33/44 cells within ±0.02 | released code beats paper on 3 systems |
-| 7 | P4† | Table 2 (conditions hit) | **Partly:** 57–60% of hits | same (±1%) |
+| 7 | P4 | Table 2 (conditions hit) | **Partly:** 57–60% of hits | same (±1%) |
 | 8 | Datalog | Table 4 (facts covered) | **Partly:** −34%, −23%, −4%, +50% by domain | unclear (10 runs killed, memory) |
 | 9 | DynCA | Table 2 (test-suite size) | **No:** ours ~1.8× bigger | not runnable here (needs ~256 GB RAM) |
 | 10 | LogNexus (first test, run by hand) | compression ratio | **Match/better:** 24.5 vs. 22.9, better on 14/16 files (small 2k-line samples) | paper's 88 not checked (small samples; per-dataset τ) |
 | 11 | DepReduce | build cost | **No result** from either tool (memory, Bazel version) | — |
 
-† Extra help besides the paper and input data: **Reynard** got hand-written descriptions of the 3 test systems and
-settings files, made from the authors' files (one check from the authors' test file helped the agent fix a bug).
-**P4** got the authors' type rules, hand-made lists of what to leave out, and one round of feedback during the build.
-All other runs used only the paper and the input data chosen by the pipeline.
 
 ## RQ1: Does the paper contain enough detail to rebuild the tool and reproduce its results?
 
@@ -136,7 +132,7 @@ from what the paper describes.**
 ## Threats to validity
 - **Different setups:**
   - pipeline versions v2–v6;
-  - 2 runs got extra help (marked †): Reynard (hand-written input descriptions) and P4 (hand-made lists, feedback
+  - 2 runs got extra help: Reynard (hand-written input descriptions) and P4 (hand-made lists, feedback
     during the build);
   - LogNexus was the first test, run by hand on small samples (not the pipeline).
 - **One build per paper.** We don't know the run-to-run spread of the agent.
