@@ -117,17 +117,24 @@ from what the paper describes.**
 
 | Paper | Main difference | Caused by the paper | Caused by the agent | Caused by the setup |
 |---|---|---|---|---|
-| AccessRefinery | timing 10–40× | **timer not defined** | own BDD is faster | — |
+| AccessRefinery | timing 10–40× | **timer not defined** | own BDD code instead of JavaBDD (paper names it) | — |
 | CrossGuard | FP% | **FP rule missing** | — | — |
-| DynCA | 1.8× larger suites | **parameters missing, contradiction** | slow start generators | authors' tool OOM |
+| DynCA | 1.8× larger suites | **parameters missing, contradiction, start generators not named** | — | authors' tool OOM |
 | PromiseTune | 11/44 cells | **duplicates, min/max not stated** | — | — |
-| P4 | 57–60% of hits | **heuristics missing** | parser couldn't read new syntax | budget ran out |
-| Datalog | −34% … +50% | sampling differs from code | own solver | **RAM: 10 runs killed** |
+| P4 | 57–60% of hits | **heuristics missing** | **parser couldn't read newer syntax (goal was clear)** | budget ran out |
+| Datalog | −34% … +50% | sampling differs from code | own solver instead of the available CVC5 | **RAM: 10 runs killed** |
 | Data Repair | ours ≈ theirs > paper | **paper ≠ released code** | — | easier data split |
-| DepReduce | no result | — | Bazel 7 vs. 6 | **RAM** |
+| DepReduce | no result | Bazel version probably not stated | — | **RAM; offline Bazel image had only 7 and 8** |
 
-- **The paper is the main cause in most papers. The agent is a second cause in a few. The setup (RAM) mainly hurts the
-  authors' tool.**
+- **In most papers, the difference comes mainly from the paper:** a detail is missing, unclear, or does not match the code.
+- **The agent's own choices matter in only 2–3 papers:** P4 (the goal, reading newer syntax, was clear, but the agent
+  did not finish it before its budget ran out), partly Datalog (it used its own solver although CVC5 was available; likely
+  why its DR row is higher), and partly AccessRefinery (the paper says JavaBDD; the agent wrote its own,
+  faster BDD code, though the bigger cause is the undefined timer). Other agent "choices" filled gaps the paper left:
+  DynCA's start generators are never named in the paper.
+- **The setup also caused one rebuild failure:** DepReduce's rebuild targeted the wrong Bazel version; the paper does not
+  seem to state the version, and our offline Bazel image only had versions 7 and 8.
+- **The setup (too little RAM on our machine) mostly stopped the authors' tool, not ours:** DynCA, Datalog, DepReduce.
 - **Not yet measured:** we can't give shares, e.g. "70% paper". That needs the planned experiment: give the agent the
   missing detail, rebuild, and re-run. If the numbers then match, that detail was the cause. AccessRefinery (timer scope)
   and CrossGuard (FP rule) are the cheapest first tests.
