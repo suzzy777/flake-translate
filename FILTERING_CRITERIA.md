@@ -45,4 +45,5 @@ Filtering schemes in tiers, each with a paper count:
 - **Keyword rules can drop good papers.** CrossGuard mentions Etherscan, but its artifact ships all the data
   (`etherScan.db`) and runs offline. That is why step 3b exists.
 - **Step 2 is a scan limit, not a real exclusion.** The pipeline itself handles large artifacts (CrossGuard ran fully).
-- **Pilot papers** (CrossGuard, PromiseTune) were picked before this filtering; they are not in the 42.
+- **Pilot papers** (CrossGuard, PromiseTune) were picked before this filtering. PromiseTune passed every step and
+  is in the 42 (#29). CrossGuard is not: step 2 dropped it (6.5 GB artifact, over the 6 GB scan limit).
