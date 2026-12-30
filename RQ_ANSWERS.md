@@ -14,20 +14,22 @@ authors' tool on the same inputs. Loop Invariants (#6) is still running.
 
 ## The runs
 
-| # | Paper | Table | Rebuilt tool vs. authors' tool, same inputs | Authors' tool vs. paper |
-|---|---|---|---|---|
-| 1 | Reynard | Table 3 (tests) | **Same** in 10/10 rows (1 bad run of 20) | same |
-| 2 | Data Repair (βMax) | Table 2 (records repaired) | **Close:** 856 vs. 850 of 900; ±3 in 15/18 rows | released code beats paper (850 vs. 751) |
-| 3 | mpatch | automation / F1 | **Close:** automation 51% vs. 48%, F1 0.95 both | — |
-| 4 | AccessRefinery | Table 2 (rounds, timing) | Rounds **exact**; timing per round **10–40× off** | same (0.8–1.5×) |
-| 5 | CrossGuard (pilot, not in the 42) | Table 3 (block?, FP%, gas) | Block? **221/222**; FP% **91/296**; gas **0/37** (counted vs. paper; theirs ≈ paper) | same (598/600 cells) |
-| 6 | PromiseTune | Table 3 (tuning quality) | **Partly:** 33/44 cells within ±0.02 | released code beats paper on 3 systems |
-| 7 | P4 | Table 2 (conditions hit) | **Partly:** 57–60% of hits | same (±1%) |
-| 8 | Datalog | Table 4 (facts covered) | **Partly:** −34%, −23%, −4%, +50% by domain | unclear (10 runs killed, memory) |
-| 9 | DynCA | Table 2 (test-suite size) | **No:** ours ~1.8× bigger | not runnable here (needs ~256 GB RAM) |
-| 10 | LogNexus (first test, run by hand) | compression ratio | **Match/better:** 24.5 vs. 22.9, better on 14/16 files (small 2k-line samples) | paper's 88 not checked (small samples; per-dataset τ) |
-| 11 | DepReduce | build cost | **No result** from either tool (memory, Bazel version) | — |
+"Ours" = the tool the agent rebuilt from the paper. "Theirs" = the authors' released tool, run on our machine with the
+same inputs. "Paper" = the number printed in the paper.
 
+| # | Paper (table) | What is measured | Ours | Theirs | Paper | Ours vs. theirs |
+|---|---|---|---|---|---|---|
+| 1 | Reynard (Table 3) | number of tests per benchmark | same as theirs in 10/10 rows (1 bad run of 20: 535 vs. 635) | same as paper | — | **Match** |
+| 2 | Data Repair (Table 2) | records repaired, of 900 (higher = better) | 856 | 850 | 751 | **Match** |
+| 3 | mpatch | automation rate (higher = better); F1 | 51%; 0.95 | 48%; 0.95 | — | **Match** |
+| 4 | LogNexus (first test, by hand, small samples) | compression ratio (higher = better) | 24.5 | 22.9 | 88 (full datasets, not comparable) | **Match** (ours better on 14/16 files) |
+| 5 | AccessRefinery (Table 2) | rounds; time per round at 15 statements (lower = faster) | 1024; 7.2 µs | 1024; 242 µs | 1024; 275 µs | **Partial:** rounds exact, timing 10–40× off |
+| 6 | CrossGuard, pilot (Table 3) | cells matching the paper: blocked? / FP% / gas | 221/222; 91/296; 0/37 | 598/600 cells in total | — | **Partial:** blocking matches, FP% and gas don't |
+| 7 | PromiseTune (Table 3) | tuning quality, 44 comparable cells (lower = better) | 33/44 cells within ±0.02 of theirs | overall 0.059 | overall 0.069 | **Partial** |
+| 8 | P4 (Table 2) | conditions hit in 12 h (higher = better) | 57–60% of theirs | same as paper (±1%) | — | **Partial** |
+| 9 | Datalog (Table 4) | facts covered, by domain (higher = better) | −34%, −23%, −4%, +50% vs. theirs | unclear: 10 of 62 runs killed (RAM) | — | **Partial** |
+| 10 | DynCA (Table 2) | test-suite size, e.g. dreamcast (lower = better) | 954 (~1.8× paper overall) | 702, run killed (needs ~256 GB RAM) | 503 | **No** |
+| 11 | DepReduce | build cost | no result (Bazel version) | no result (RAM) | — | **No result** |
 
 ## RQ1: Does the paper contain enough detail to rebuild the tool and reproduce its results?
 
@@ -56,7 +58,7 @@ The agents were not equally detailed, so don't compare papers by count.
 | Paper contradicts itself or its code | 32 | "remove a random test" but code is greedy (DynCA); paper's sampling ≠ code (Datalog) |
 | Metric definition | 16 | what the "single-round" timer covers (AccessRefinery); what counts as a hit (P4) |
 | Parameter values | 15 | κ and search rates not given (DynCA); per-dataset thresholds only in README (LogNexus) |
-| Environment | 10 | memory (DynCA 256 GB+, Datalog 15 GB/run), threads |
+| Environment | 10 | RAM needed (DynCA 256 GB+, Datalog 15 GB per run), number of threads |
 | Data / selection | 9 | which 62 of 70 benchmarks (Datalog); 50 *shortest* vs. random examples (Data Repair) |
 | Interface | 6 | input formats, tool flags |
 
@@ -76,7 +78,8 @@ The agents were not equally detailed, so don't compare papers by count.
   1. The main design is clear; the small rules ("which first", "when to keep", "what counts") are not.
   2. How the main number is measured is the most damaging omission: timers, hit counts, false-positive rules.
   3. Papers often contradict their own code, so the paper is not a reliable spec even when it is detailed.
-  4. Missing resource needs (memory) break the authors' own tool on normal machines: DynCA, Datalog, DepReduce.
+  4. The authors' own tool runs out of RAM on a normal machine: DynCA (needs ~256 GB), Datalog (~15 GB per run),
+     DepReduce (>19 GB). The DynCA and Datalog papers do not say how much RAM is needed (DepReduce not checked).
 - **The agent often knows where it guessed:** it flagged the decisive gap in P4, AccessRefinery and DynCA in `NOTES.md`.
   So a rebuild can point authors at their weakest sections.
 
@@ -98,14 +101,14 @@ from what the paper describes.**
 | Data Repair | **code better:** 850 vs. 751 of 900 | 50 candidates/step not 1; extra positives; trains on 50 *shortest* (half are test originals); edit-distance search, not the parser described | ran it + read the code |
 | mpatch | — | paper simplifies code (distance cutoff, patch flags, 7 vs. 5 classes) | read the code |
 | LogNexus | — | per-dataset thresholds/regexes only in README; ablation differs | read the code |
-| Datalog | unclear: 10 of 62 runs killed (memory) | sampling differs (random vs. dependency-based); negation direction; probability shortcuts | read the code |
+| Datalog | unclear: 10 of 62 runs killed (RAM) | sampling differs (random vs. dependency-based); negation direction; probability shortcuts | read the code |
 | DynCA | not runnable here (~256 GB RAM) | removal is greedy, paper says random; parameters only in config file | read the code |
 | DepReduce | start cost exact (33,159), then OOM | — | ran it |
 
 - **Numbers:** the authors' tool ran fully for 6 papers. It matched the paper in 4 (CrossGuard, Reynard, P4,
   AccessRefinery) and mostly in PromiseTune. In Data Repair, and on 3 PromiseTune systems, the released code does
-  **better** than the paper, probably because it is a later version. In 3 papers it could not run fully because of memory
-  (DynCA, Datalog, DepReduce). The DynCA and Datalog papers do not state the memory needed (DepReduce not checked).
+  **better** than the paper, probably because it is a later version. In 3 papers it could not run fully because of RAM
+  (DynCA, Datalog, DepReduce). The DynCA and Datalog papers do not state the RAM needed (DepReduce not checked).
 - **Description:** in every paper where we compared the code, it differs from the text in at least one rule that matters.
 - **Why we may still drop it:** this overlaps with Artisan. Our point is narrower: comparing a rebuild only against the
   paper would blame the rebuild for gaps that are really between the paper and its own code.
@@ -119,11 +122,11 @@ from what the paper describes.**
 | DynCA | 1.8× larger suites | **parameters missing, contradiction** | slow start generators | authors' tool OOM |
 | PromiseTune | 11/44 cells | **duplicates, min/max not stated** | — | — |
 | P4 | 57–60% of hits | **heuristics missing** | parser couldn't read new syntax | budget ran out |
-| Datalog | −34% … +50% | sampling differs from code | own solver | **memory: 10 runs killed** |
+| Datalog | −34% … +50% | sampling differs from code | own solver | **RAM: 10 runs killed** |
 | Data Repair | ours ≈ theirs > paper | **paper ≠ released code** | — | easier data split |
-| DepReduce | no result | — | Bazel 7 vs. 6 | **memory** |
+| DepReduce | no result | — | Bazel 7 vs. 6 | **RAM** |
 
-- **The paper is the main cause in most papers. The agent is a second cause in a few. The setup (memory) mainly hurts the
+- **The paper is the main cause in most papers. The agent is a second cause in a few. The setup (RAM) mainly hurts the
   authors' tool.**
 - **Not yet measured:** we can't give shares, e.g. "70% paper". That needs the planned experiment: give the agent the
   missing detail, rebuild, and re-run. If the numbers then match, that detail was the cause. AccessRefinery (timer scope)
